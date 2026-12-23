@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfare – Travel Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">Wayfare</a>
+  <nav><a href="#destinations">Destinations</a><a href="#packages">Packages</a><a href="#bookings">My bookings (<span id="count">0</span>)</a></nav>
+</header>
+<main>
+  <section id="home" class="hero">
+    <h1>Where are you going next?</h1>
+    <form id="search">
+      <label>Destination<select id="sDest"><option value="">Anywhere</option></select></label>
+      <label>Travel date<input type="date" id="sDate"></label>
+      <label>Travellers<input type="number" id="sPax" min="1" max="10" value="2"></label>
+      <label>Max price per person (₹)<input type="number" id="sMax" min="0" step="1000" placeholder="Any"></label>
+      <button>Search trips</button>
+    </form>
+  </section>
+  <section id="destinations"><h2>Destinations</h2><div id="destList" class="grid"></div></section>
+  <section id="packages"><h2>Travel packages</h2><p id="resultNote" aria-live="polite"></p><div id="pkgList" class="grid"></div></section>
+  <section id="bookings"><h2>My bookings</h2><div id="bookList"></div></section>
+</main>
+<footer>Wayfare · Travel Booking Website project</footer>
+
+<dialog id="modal"><button class="close" id="closeBtn" aria-label="Close">×</button><div id="modalBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
